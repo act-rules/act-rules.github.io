@@ -33,11 +33,11 @@ This rule applies to any [HTML or SVG element][] that is [included in the access
 
 ## Expectation
 
-Each test target is an [accessibility child][] of an element whose [semantic role][] is one of the target element's [required accessibility parent roles][]. If a required accessibility parent role includes a "with accessibility parent" constraint, that parent element in turn has an [accessibility parent][] with the specified [semantic role][].
+Each test target is [owned by][] an element whose [semantic role][] is one of the target element's [required accessibility parent roles][]. If a required accessibility parent role includes a "with accessibility parent" constraint, that parent element in turn is [owned by][] an element with the specified [semantic role][].
 
 ## Background
 
-Some [required accessibility parent roles][] are only valid if they in turn have an [accessibility parent][] with a given [semantic role][]. This is denoted by the words "with accessibility parent" in the [aria 1.3][] in the role description. For example, the [role `treeitem`](https://www.w3.org/TR/wai-aria-1.3/#treeitem) has as one of its [required accessibility parent roles][] `group with accessibility parent treeitem`.  This means that an element with a role of `treeitem` may only have as its [accessibility parent][] an element with a role of `group` if that group element has as its [accessibility parent][] an element with a role of `treeitem`.
+Some [required accessibility parent roles][] are only valid if they in turn have an [owner][owns] with a given [semantic role][]. This is denoted by the words "with accessibility parent" in the [aria 1.3][] in the role description. For example, the [role `treeitem`](https://www.w3.org/TR/wai-aria-1.3/#treeitem) has as one of its [required accessibility parent roles][] `group with accessibility parent treeitem`.  This means that an element with a role of `treeitem` may only have as its [owner][] an element with a role of `group` if that group element has as its [owner][owns] an element with a role of `treeitem`.
 
 The applicability of this rule is limited to the [WAI-ARIA 1.3][aria 1.3] roles.
 
@@ -47,9 +47,9 @@ The [Digital Publishing WAI-ARIA Module (DPUB ARIA) 1.1][dpub 1.1] has no roles 
 
 An example of an element that has an [implicit semantic role][] that is identical to its [explicit semantic role][] is a `<li role="listitem">` element. These elements are not applicable because they have extra requirements and should thus be checked separately.
 
-Being an [accessibility child][] is different from being a child in the DOM tree. Some DOM nodes have no corresponding node in the [accessibility tree][] (for example, because they are marked with `role="presentation"`). So an [accessibility child][] can correspond to a grandchild in the DOM tree. Also, the `aria-owns` attribute can change the accessibility tree structure to something that is not a subtree of the DOM tree.
+The [owns / owned by][owns] relationship is different from the DOM tree child/parent relationship.  Some DOM nodes have no corresponding node in the [accessibility tree][] (for example, because they are marked with `role="presentation"`). So an [owned][] element can correspond to a grandchild in the DOM tree. Also, the `aria-owns` attribute can change the accessibility tree structure to something that is not a subtree of the DOM tree.
 
-This rule is restricted to [accessibility parents][accessibility parent], which means _direct_ parents, not grandparents.  Also, the definition of [accessibility parent][] handles `aria-owns`, so this rule doesn't need to handle it too.
+This rule is restricted to the [owned by][] element, which means the _direct_ parent, not the grandparent or beyond.
 
 [Subclass roles][subclass role] of [required accessibility parent roles][] are not automatically included as possible [required accessibility parent roles][]. For example, the [`feed`](https://www.w3.org/TR/wai-aria-1.3/#feed) role is not a possible [required accessibility parent role][] for [`listitem`](https://www.w3.org/TR/wai-aria-1.3/#listitem), even though [`feed`](https://www.w3.org/TR/wai-aria-1.3/#feed) is a [subclass role][] of the [`list`](https://www.w3.org/TR/wai-aria-1.3/#list) role.
 
@@ -69,7 +69,6 @@ The rule assumes that the [explicit semantic role][] of the applicable elements 
 
 - [Understanding Success Criterion 1.3.1: Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)
 - [required accessibility parent role]
-- [accessibility parent]
 
 ## Examples
 
@@ -77,7 +76,7 @@ The rule assumes that the [explicit semantic role][] of the applicable elements 
 
 #### Passed Example 1
 
-These elements with an [explicit semantic role][] of `listitem` are [accessibility children][accessibility child] of an element with their [required accessibility parent role][], `list`, expressed as an [explicit semantic role][].
+These elements with an [explicit semantic role][] of `listitem` are [owned by][] an element with their [required accessibility parent role][], `list`, expressed as an [explicit semantic role][].
 
 ```html
 <div role="list">
@@ -88,7 +87,7 @@ These elements with an [explicit semantic role][] of `listitem` are [accessibili
 
 #### Passed Example 2
 
-These elements with an [explicit semantic role][] of `listitem` are [accessibility children][accessibility child] of an element with their [required accessibility parent role][], `list`, expressed as an [implicit semantic role][] of `ul`. Note that this example does not satisfy [WCAG 2.1 Success Criterion 4.1.1 Parsing][sc411] because the [`ul` element][ul] does not respect its [content model][].
+These elements with an [explicit semantic role][] of `listitem` are [owned by][] an element with their [required accessibility parent role][], `list`, expressed as an [implicit semantic role][] of `ul`. Note that this example does not satisfy [WCAG 2.1 Success Criterion 4.1.1 Parsing][sc411] because the [`ul` element][ul] does not respect its [content model][].
 
 ```html
 <ul>
@@ -99,7 +98,7 @@ These elements with an [explicit semantic role][] of `listitem` are [accessibili
 
 #### Passed Example 3
 
-These elements with an [explicit semantic role][] of `listitem` are [accessibility children][accessibility child] of an element with their [required accessibility parent role][] even though they are not its children in DOM.  Instead, they are grandchildren.  The element with `role="presentation"` is not [included in the accessibility tree][].
+These elements with an [explicit semantic role][] of `listitem` are [owned by][] an element with their [required accessibility parent role][] even though they are not its children in DOM.  Instead, they are grandchildren.  The element with `role="presentation"` is not [included in the accessibility tree][].
 
 ```html
 <div role="list">
@@ -112,7 +111,7 @@ These elements with an [explicit semantic role][] of `listitem` are [accessibili
 
 #### Passed Example 4
 
-These elements with an [explicit semantic role][] of `listitem` are [accessibility children][accessibility child] of an element with their [required accessibility parent role][] even though they are not its DOM descendants. The `aria-owns` attribute is used to alter the accessibility tree and place the target elements in their [required accessibility parent role][].
+These elements with an [explicit semantic role][] of `listitem` are [owned by][] an element with their [required accessibility parent role][] even though they are not its DOM descendants. The `aria-owns` attribute is used to alter the accessibility tree and place the target elements in their [required accessibility parent role][].
 
 ```html
 <div role="list" aria-owns="item1 item2"></div>
@@ -122,7 +121,7 @@ These elements with an [explicit semantic role][] of `listitem` are [accessibili
 
 #### Passed Example 5
 
-These elements with an [explicit semantic role][] of `listitem` are [accessibility children][accessibility child] of an element with their [required accessibility parent role][] even though they are not its DOM children. The `aria-owns` attribute is used to alter the accessibility tree and place the target elements in their [required accessibility parent role][].
+These elements with an [explicit semantic role][] of `listitem` are [owned by][] an element with their [required accessibility parent role][] even though they are not its DOM children. The `aria-owns` attribute is used to alter the accessibility tree and place the target elements in their [required accessibility parent role][].
 
 ```html
 <div role="list" aria-owns="item1 item2">
@@ -135,7 +134,7 @@ These elements with an [explicit semantic role][] of `listitem` are [accessibili
 
 #### Passed Example 6
 
-These elements with an [explicit semantic role][] of `listitem` are [accessibility children][accessibility child] of an element with their [required accessibility parent role][] because the [accessibility tree][] mimics the DOM tree across shadow boundaries.
+These elements with an [explicit semantic role][] of `listitem` are [owned by][] an element with their [required accessibility parent role][] because the [accessibility tree][] mimics the DOM tree across shadow boundaries.
 
 ```html
 <div id="host" role="list"></div>
@@ -168,7 +167,7 @@ This example also passed in the ARIA 1.2 version of this rule.
 
 #### Passed Example 8
 
-This element with an [explicit semantic role][] of `listitem` is an [accessibility child][] of the element with the role of `list`.  This is the case even though it's not a child in the DOM.  Instead, it's a grandchild.  `list` is one of the [required accessibility parent roles][] of `listitem`.  The definition of [accessibility child][] allows for an intervening `<div>` element such as this one (with an [implicit semantic role][] of `generic`) to be present without preventing the `listitem` from being an accessibility child of the `list`.
+This element with an [explicit semantic role][] of `listitem` is an [owned by][] an element with the role of `list`.  This is the case even though it's not a child in the DOM.  Instead, it's a grandchild.  `list` is one of the [required accessibility parent roles][] of `listitem`.  The definition of [owned by][] allows for an intervening `<div>` element such as this one (with an [implicit semantic role][] of `generic`) to be present without preventing the `listitem` from being owned by the `list`.
 
 ```html
 <div role="list">
@@ -182,7 +181,7 @@ This element with an [explicit semantic role][] of `listitem` is an [accessibili
 
 #### Failed Example 1
 
-This element with an [explicit semantic role][] of `listitem` is not an [accessibility child][] of an element with its [required accessibility parent role][].
+This element with an [explicit semantic role][] of `listitem` is not [owned by][] an element with its [required accessibility parent role][].
 
 ```html
 <div role="listitem">List item 1</div>
@@ -190,7 +189,7 @@ This element with an [explicit semantic role][] of `listitem` is not an [accessi
 
 #### Failed Example 2
 
-These elements with an [explicit semantic role][] of `listitem` are not [accessibility children][accessibility child] of an element with their [required accessibility parent role][], but of an element with the `tabpanel` role.
+These elements with an [explicit semantic role][] of `listitem` are not [owned by][] an element with their [required accessibility parent role][], but of an element with the `tabpanel` role.
 
 ```html
 <div role="list">
@@ -203,7 +202,7 @@ These elements with an [explicit semantic role][] of `listitem` are not [accessi
 
 #### Failed Example 3
 
-This element with an `role="listitem"` is not an [accessibility child][] of the element with `role="list"`.  Instead, it is the [accessibility child][] of the element with `aria-live="polite"`.  The `aria-live` attribute prevents the element that it's on from being considered a "transparent element".  So the element with `aria-live` - rather than the element with `role="list"` - is the [accessibility parent][] of the element with `role="listitem"`.  The element with `aria-live` has an implicit role of `generic`.  `generic` is not the [required accessibility parent role][] of `listitem`, so the element with `role="listitem"` fails the rule.
+This element with an `role="listitem"` is not [owned by][] the element with `role="list"`.  Instead, it is [owned by][] the element with `aria-live="polite"`.  The `aria-live` attribute prevents the element that it's on from being considered a "transparent element".  So the element with `aria-live` - rather than the element with `role="list"` - is the [owner][] of the element with `role="listitem"`.  The element with `aria-live` has an implicit role of `generic`.  `generic` is not the [required accessibility parent role][] of `listitem`, so the element with `role="listitem"` fails the rule.
 
 ```html
 <div role="list">
@@ -215,7 +214,7 @@ This element with an `role="listitem"` is not an [accessibility child][] of the 
 
 #### Failed Example 4
 
-These elements with an [explicit semantic role][] of `listitem` are not [accessibility children][accessibility child] of an element with their [required accessibility parent role][] because explicit parent-child relation in the [accessibility tree][] (set by `aria-owns`) does not cross shadow boundaries.
+These elements with an [explicit semantic role][] of `listitem` are not [owned by][] an element with their [required accessibility parent role][] because explicit parent-child relation in the [accessibility tree][] (set by `aria-owns`) does not cross shadow boundaries.
 
 ```html
 <div role="list" aria-owns="item1 item2"></div>
@@ -297,7 +296,6 @@ There is no element with an [explicit semantic role][] different from its [impli
 [ul]: https://html.spec.whatwg.org/multipage/grouping-content.html#the-ul-element 'HTML specification of the ul element'
 [wai-aria graphics module]: https://www.w3.org/TR/graphics-aria-1.0/ 'WAI-ARIA Graphics Module 1.0'
 [html or svg element]: #namespaced-element
-[accessibility parent]: https://www.w3.org/TR/wai-aria-1.3/#dfn-accessibility-parent
-[accessibility child]: https://www.w3.org/TR/wai-aria-1.3/#dfn-accessibility-child
-
+[owns]: #owned-by
+[owned by]: #owned-by
 

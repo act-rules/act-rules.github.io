@@ -27,10 +27,7 @@ This rule applies to any non-[decorative][] HTML [content][] that is [visible][]
 
 ## Expectation
 
-For each target element, when the [viewport][] is set to 320 by 256 CSS pixels, the [content][] is not cut off, removed, or obscured by another element, except if one of the following is true:
-
-- the hidden content can be scrolled into view, or
-- an [instrument][] is available to reveal the content.
+For each test target, an [instrument][] is available in a [viewport][] of 320 by 256 [CSS pixels][] that makes it [visible][].
 
 ## Background
 

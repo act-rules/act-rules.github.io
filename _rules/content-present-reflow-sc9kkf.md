@@ -47,32 +47,68 @@ There are no accessibility support issues known.
 
 #### Passed Example 1
 
-The [content][] remains fully available after reflow.
-
-```html
-<div style="max-width: 100%;">
-  <p>
-    All text content remains visible and accessible when the viewport is reduced.
-  </p>
-</div>
-```
-
-#### Passed Example 2
-
 Navigation collapses into a menu but remains accessible. The [content][] is not removed, only not immeditately visible behind an accessible control.
 
 ```html
-<button aria-expanded="false">Menu</button>
-<nav hidden>
-  <ul>
-    <li>Home</li>
-    <li>About</li>
-    <li>Contact</li>
-  </ul>
+<style>
+	/* Mobile-first styles (applies at 320px and up) */
+	.menu-toggle {
+		display: inline-block;
+	}
+
+	/* Ensures the hidden attribute works when toggled */
+	.main-nav[hidden] {
+		display: none;
+	}
+
+	.main-nav ul {
+		list-style: none;
+		padding: 0;
+		margin: 1rem 0 0 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	/* Desktop styles (1280 CSS pixels and up) */
+	@media (min-width: 1280px) {
+		.menu-toggle {
+			display: none;
+		}
+
+		/* Overrides the HTML 'hidden' attribute so the nav is always visible */
+		.main-nav[hidden],
+		.main-nav {
+			display: block;
+		}
+
+		.main-nav ul {
+			flex-direction: row;
+			gap: 1.5rem;
+			margin: 0;
+		}
+	}
+</style>
+
+<button class="menu-toggle" aria-expanded="false">Menu</button>
+<nav class="main-nav" hidden>
+	<ul>
+		<li>Home</li>
+		<li>About</li>
+		<li>Contact</li>
+	</ul>
 </nav>
+<script>
+	const button = document.querySelector('.menu-toggle');
+	const nav = document.querySelector('.main-nav');
+	button.addEventListener('click', () => {
+		nav.hidden = !nav.hidden;
+		button.setAttribute('aria-expanded', String(!nav.hidden));
+	});
+</script>
 ```
 
-#### Passed Example 3
+#### Passed Example 2
 
 The [content][] is visually hidden on the first view but remains available programmatically and visual in a sub page.
 
@@ -82,79 +118,245 @@ The [content][] is visually hidden on the first view but remains available progr
 </p>
 ```
 
-#### Passed Example 4
-
-The [content][] is moved in the layout but still present.
-
-```html
-<style>
-  .sidebar {
-    order: 2;
-  }
-</style>
-<div class="sidebar">
-  <p>Sidebar content is still available, just repositioned.</p>
-</div>
-```
-
-#### Passed Example 5
-
-Images resize but are still visible.
-
-```html
-<img src="example.jpg" style="max-width: 100%;">
-```
-
-#### Passed Example 6
+#### Passed Example 3
 
 Form fields collapse in an accordian but remain accessible when expanded.
 
 ```html
+<style>
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 2rem auto;
+  max-width: 800px;
+  padding: 0 1rem;
+  line-height: 1.5;
+}
+
+.form-section {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+/* Desktop view (e.g. 1280px): Heading looks like standard text, fields always visible */
+.accordion-header {
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+}
+
+.accordion-trigger {
+  all: unset;
+  font-weight: 700;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accordion-icon {
+  display: none;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input {
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+}
+
+/* Mobile view (e.g. 320px): Interactive accordion behavior */
+@media (max-width: 600px) {
+  .accordion-header {
+	margin-bottom: 0;
+  }
+
+  .accordion-trigger {
+	cursor: pointer;
+	padding: 0.25rem 0;
+  }
+
+  .accordion-trigger:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+  }
+
+  .accordion-icon {
+	display: inline-block;
+	transition: transform 0.2s ease;
+  }
+
+  .accordion-trigger[aria-expanded="true"] .accordion-icon {
+	transform: rotate(180deg);
+  }
+
+  .accordion-panel[hidden] {
+	display: none;
+  }
+
+  .accordion-panel {
+	margin-top: 1rem;
+  }
+}
+</style>
+<body>
+
 <form>
-  <label for="name">Name</label>
-  <input id="name" type="text">
+<div class="form-section">
+  <h2 class="accordion-header">
+	<button 
+	  type="button" 
+	  class="accordion-trigger" 
+	  id="shipping-trigger"
+	  aria-expanded="true" 
+	  aria-controls="shipping-panel"
+	>
+	  <span>Shipping Address</span>
+	  <span class="accordion-icon" aria-hidden="true">▼</span>
+	</button>
+  </h2>
+
+  <div 
+	id="shipping-panel" 
+	class="accordion-panel" 
+	role="region" 
+	aria-labelledby="shipping-trigger"
+  >
+	<div class="field-group">
+	  <label for="street-address">Street Address</label>
+	  <input type="text" id="street-address" name="street" />
+	</div>
+
+	<div class="field-group">
+	  <label for="postal-code">Postal Code</label>
+	  <input type="text" id="postal-code" name="postalCode" />
+	</div>
+  </div>
+</div>
 </form>
+
+<script>
+const trigger = document.getElementById('shipping-trigger');
+const panel = document.getElementById('shipping-panel');
+const mobileQuery = window.matchMedia('(max-width: 600px)');
+
+function syncViewportState(e) {
+  if (e.matches) {
+	// At 320px (mobile): enable button and collapse by default
+	trigger.disabled = false;
+	trigger.setAttribute('aria-expanded', 'false');
+	panel.hidden = true;
+  } else {
+	// At 1280px (desktop): disable button interaction and force panel open
+	trigger.disabled = true;
+	trigger.setAttribute('aria-expanded', 'true');
+	panel.hidden = false;
+  }
+}
+
+trigger.addEventListener('click', () => {
+  if (trigger.disabled) return;
+  const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+  trigger.setAttribute('aria-expanded', String(!isExpanded));
+  panel.hidden = isExpanded;
+});
+
+// Run on initial load and whenever viewport crosses the 600px breakpoint
+syncViewportState(mobileQuery);
+mobileQuery.addEventListener('change', syncViewportState);
+ </script>
+</body>
 ```
 
-#### Passed Example 7
+#### Passed Example 4
 
 The [content][] is requiring two-dimensional layout (covered under reflow exceptions).
 
 ```html
+<style>
+body {
+   font-family: system-ui, -apple-system, sans-serif;
+   margin: 2rem auto;
+   max-width: 1000px;
+   padding: 0 1rem;
+   line-height: 1.5;
+   color: #0f172a;
+}
+
+p {
+   max-width: 65ch;
+}
+
+/* Scrollable wrapper isolates horizontal scrolling to the 2D content */
+.table-region {
+   width: 100%;
+   overflow-x: auto;
+   border: 1px solid #cbd5e1;
+   border-radius: 6px;
+   margin-top: 1.5rem;
+}
+table {
+   width: 100%;
+   min-width: 720px; /* Preserves two-dimensional grid integrity at 320px */
+   border-collapse: collapse;
+   text-align: left;
+}
+th, td {
+   padding: 0.75rem 1rem;
+   border-bottom: 1px solid #e2e8f0;
+   white-space: nowrap;
+}
+</style>
 <table>
-  <tr><th>Column</th><th>Column</th></tr>
+   <caption id="sales-caption">2026 Regional Revenue by Quarter (in USD)</caption>
+   <thead>
+      <tr>
+         <th scope="col">Region</th>
+         <th scope="col">Q1 Revenue</th>
+         <th scope="col">Q2 Revenue</th>
+         <th scope="col">Q3 Revenue</th>
+         <th scope="col">Q4 Revenue</th>
+         <th scope="col">Annual Total</th>
+      </tr>
+   </thead>
+   <tbody>
+      <tr>
+         <th scope="row">North America</th>
+         <td>$1,420,000</td>
+         <td>$1,580,000</td>
+         <td>$1,610,000</td>
+         <td>$1,890,000</td>
+         <td><strong>$6,500,000</strong></td>
+      </tr>
+      <tr>
+         <th scope="row">Europe</th>
+         <td>$980,000</td>
+         <td>$1,120,000</td>
+         <td>$1,090,000</td>
+         <td>$1,310,000</td>
+         <td><strong>$4,500,000</strong></td>
+      </tr>
+      <tr>
+         <th scope="row">Asia-Pacific</th>
+         <td>$760,000</td>
+         <td>$840,000</td>
+         <td>$910,000</td>
+         <td>$1,050,000</td>
+         <td><strong>$3,560,000</strong></td>
+      </tr>
+   </tbody>
 </table>
-```
-
-#### Passed Example 8
-
-Python code that allows a scroll as cannot include a word wrap to function.
-
-```html
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Passing Code Reflow</title>
-    <style>
-        /* Prevents wrapping and allows scrolling at 320px wide */
-        pre {
-            max-width: 320px;
-            overflow-x: auto;
-            white-space: pre;
-            background: #f4f4f4;
-            padding: 10px;
-        }
-        /* Visual cue for keyboard users */
-        pre:focus { outline: 2px solid #005a9c; }
-    </style>
-</head>
-<body>
-    <!-- tabindex="0" ensures keyboard-only users can scroll the long line -->
-    <pre tabindex="0" role="region" aria-label="Python code"><code>def check_data(items):
-    for item in items:
-        if item.status == "active" and item.value > 100:
-            print(f"Valid ID: {item.id} with high value.")</code></pre>
-</body>
 ```
 
 ### Failed
@@ -200,27 +402,50 @@ Navigation items removed instead of adapted.
 
 #### Failed Example 3
 
-The [content][] is visually clipped and inaccessible.
-
-```html
-<div style="height: 50px; overflow: hidden;">
-  <p>
-    Important content is hidden and cannot be accessed or revealed.
-  </p>
-</div>
-```
-
-#### Failed Example 4
-
 The [content][] is moved off-screen and not reachable when it should be visible.
 
 ```html
-<div style="position: absolute; left: -9999px;">
-  Hidden content that cannot be accessed by users.
+<style>
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 2rem auto;
+  max-width: 800px;
+  padding: 0 1rem;
+  line-height: 1.5;
+}
+
+.promo-banner {
+  padding: 1rem;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin-top: 1rem;
+}
+
+/* At narrow viewports (e.g., 320px), content is pushed off-screen without any control to bring it back */
+@media (max-width: 600px) {
+  .promo-banner {
+	position: absolute;
+	left: -9999px;
+  }
+}
+</style>
+<body>
+
+<main>
+<h1>Account Overview</h1>
+<p>Your standard account details appear below.</p>
+
+<div class="promo-banner">
+  Important notice: Direct debit updates must be submitted by Friday.
 </div>
+</main>
+
+</body>
+</html>
 ```
 
-#### Failed Example 5
+#### Failed Example 4
 
 Interactive element missing at smaller [viewport][].
 
@@ -233,31 +458,6 @@ Interactive element missing at smaller [viewport][].
   }
 </style>
 <button>Submit</button>
-```
-
-#### Failed Example 6
-
-Image removed without alternative.
-
-```html
-<style>
-  @media (max-width: 400px) {
-    img {
-      display: none;
-    }
-  }
-</style>
-<img src="important-diagram.png" alt="Important diagram">
-```
-
-#### Failed Example 7
-
-Collapsed [content][] has no mechanism to access it.
-
-```html
-<div style="display: none;">
-  <p>This content is permanently hidden.</p>
-</div>
 ```
 
 ### Inapplicable
@@ -279,6 +479,18 @@ The [content][] is outside the user viewport by design (e.g. off-canvas patterns
 ```html
 <div aria-hidden="true" class="offscreen-menu">
   Menu content appears only when activated.
+</div>
+```
+
+#### Inapplicable Example 3
+
+The [content][] remains fully available after reflow.
+
+```html
+<div style="max-width: 100%;">
+  <p>
+    All text content remains visible and accessible when the viewport is reduced.
+  </p>
 </div>
 ```
 

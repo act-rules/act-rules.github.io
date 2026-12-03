@@ -267,7 +267,7 @@ This `h1` element is not relevant because its entire content is template placeho
 
 #### Failed Example 2
 
-This `h1` element containing an error message is not relevant. It fails this rule because the displayed text is a system-generated message rather than a heading describing the purpose or topic of the page content.
+This `h1` element is not relevant because the system error message it contains is not about the content.
 
 ```html
 <h1>Uncaught Error: Call to undefined function get_user_data() in /var/www/html/profile.php on line 42</h1>

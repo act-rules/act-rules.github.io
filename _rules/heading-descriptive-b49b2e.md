@@ -252,7 +252,7 @@ This `h2` element containing an eyebrow label is relevant to the content that fo
 
 #### Failed Example 1
 
-This `h1` element is not relevant as its sole content is unremoved placeholder text from a content template. It fails this rule because the heading text serves as a developmental instruction rather than describing the purpose or topic of the page content.
+This `h1` element is not relevant because its entire content is template placeholder text intended for publishers.
 
 ```html
 <h1>[Replace this text with heading 1]</h1>

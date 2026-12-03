@@ -238,7 +238,7 @@ Rules go to the Working Groups in batches, every other week:
 
 1. The CG chairs select rules that are ready for approval.
 2. For each selected rule, a pull request is opened in [w3c/wcag-act-rules][]. It contains the rule as it would be published and a short list of what changed since the last approved version.
-3. The CG chairs send the list of pull requests to each Working Group whose rules are in the batch, in whatever way that Working Group takes input. This starts a two-week review period in which participants of that Working Group can comment.
+3. The CG chairs send the list of pull requests to each Working Group whose rules are in the batch, in whatever way that Working Group takes input. This starts a two-week review period in which participants of that Working Group can comment. Working Group chairs can extend the review period if necessary.
 
 ### Reviewer's job for this stage:
 

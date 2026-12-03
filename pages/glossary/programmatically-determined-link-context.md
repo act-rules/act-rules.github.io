@@ -25,5 +25,5 @@ This definition assumes that the HTML document with the link is a document using
 [flat tree]: https://drafts.csswg.org/css-scoping/#flat-tree 'CSS Scoping Module Level 1, flat tree, 2021/11/29'
 [included in the accessibility tree]: #included-in-the-accessibility-tree 'Definition of included in the accessibility tree'
 [semantic role]: #semantic-role 'Definition of semantic role'
-[accessible description]: https://www.w3.org/TR/accname/#dfn-accessible-description 
+[accessible description]: https://www.w3.org/TR/accname/#dfn-accessible-description
 [accessible name]: https://www.w3.org/TR/accname/#dfn-accessible-name

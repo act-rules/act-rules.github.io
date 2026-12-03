@@ -338,7 +338,7 @@ This `span` element with role="heading" is not relevant because the text provide
 
 #### Failed Example 7
 
-This `h2` element misrepresents the operational direction of a financial transaction. The heading text is not relevant, as it explicitly contradicts the functional purpose of the content it introduces.
+This `h2` element is not relevant because it states the opposite of the transaction the form below will perform.
 
 ```html
 <h2>Request Money</h2>

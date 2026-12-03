@@ -203,7 +203,7 @@ The [programmatically determined link context][] (provided by the cell containin
 
 #### Passed Example 9
 
-The [programmatically determined link context][] (provided by the element referenced by the `aria-describedby` attribute) and the [accessible name][] (from the link's text) describe the purpose of the links.
+The [programmatically determined link context][] (the [accessible description][], from the element referenced by the `aria-describedby` attribute) and the [accessible name][] (from the link's text) describe the purpose of the links.
 
 ```html
 <h2 id="rule">Button has accessible name</h2>
@@ -219,6 +219,16 @@ The [programmatically determined link context][] (provided by the element refere
 		>
 	</li>
 </ul>
+```
+
+#### Passed Example 10
+
+The [accessible name][] (from the link's text), together with its [programmatically determined link context][] (the [accessible description][], from the `title` attribute), describes the purpose of the link.
+
+```html
+<a href="#desc" title="See the description of this product">More</a>
+
+<p id="desc">This product consists of several web pages.</p>
 ```
 
 ### Failed
@@ -310,6 +320,16 @@ The [accessible name][] (from the link's text) does not describe the purpose of 
 </table>
 ```
 
+#### Failed Example 7
+
+The [accessible name][] (from the link's text), together with its [programmatically determined link context][] (the [accessible description][], from the element referenced by the `aria-describedby` attribute), does not describe the purpose of the link.
+
+```html
+<a href="https://www.w3.org/WAI/" target="_blank" aria-describedby="new-window">More</a>
+
+<p id="new-window" hidden>Opens in a new window</p>
+```
+
 ### Inapplicable
 
 #### Inapplicable Example 1
@@ -338,6 +358,7 @@ This `a` element is not a [semantic][semantic role] `link`, because it has no `h
 <a>placeholder</a>
 ```
 
+[accessible description]: https://www.w3.org/TR/accname/#dfn-accessible-description 'Accessible Name and Description Computation, accessible description'
 [accessible name]: #accessible-name 'Definition of Accessible Name'
 [included in the accessibility tree]: #included-in-the-accessibility-tree 'Definition of Included in the Accessibility Tree'
 [presentational roles conflict resolution]: https://www.w3.org/TR/wai-aria-1.2/#conflict_resolution_presentation_none 'Presentational Roles Conflict Resolution'

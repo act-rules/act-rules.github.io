@@ -276,7 +276,7 @@ This `h1` element is not relevant because the system error message it contains i
 
 #### Failed Example 3
 
-This `h1` element containing only a timestamp is not relevant. It fails this rule because the date and time string do not identify or describe the primary purpose or topic of the page content.
+This `h1` element is not relevant because it contains only a timestamp that has no connection to the overview below it.
 
 ```html
 <h1>2026-06-30 13:46 UTC</h1>

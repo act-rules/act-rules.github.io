@@ -39,7 +39,8 @@ Other people's time is what limits this group. AI tools tend to be verbose, so e
 Rules, definitions and examples written with AI need human verification, just like any other content:
 
 - In the pull request, say which parts were written with AI.
-- Check every example by hand, including that it passes, fails or is inapplicable as stated and that it behaves that way in browsers and assistive technologies.
+- Check every example yourself: that it passes, fails or is inapplicable as stated. Running examples with a script is fine, as long as you look at every result.
+- Check accessibility support with assistive technologies, manually or with automated tests. If you didn't, say so in the pull request.
 - The usual [review process](../design/process/) and [Definition of "Done"](../design/definition-of-done) apply.
 
 ## If a contribution doesn't follow this policy

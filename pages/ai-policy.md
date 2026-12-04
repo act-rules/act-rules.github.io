@@ -5,6 +5,10 @@ order: 25
 
 You may use AI tools when you contribute to ACT Rules, as long as you take full responsibility for what you post. This policy applies to issues, comments, pull requests, reviews and anything else in the ACT Rules repositories.
 
+For example, you can use AI to draft a rule or a comment, review a pull request, write or check examples, or find security and privacy issues early.
+
+W3C is in the process of adopting its own [policy on the use of AI tools](https://www.w3.org/2026/10/draft-ai-policy.html).
+
 ## Disclose it
 
 If AI wrote or substantially shaped your contribution, say so. One line is enough, for example: "Drafted with an AI assistant, reviewed and edited by me."

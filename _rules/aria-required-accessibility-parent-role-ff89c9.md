@@ -37,7 +37,7 @@ Each test target is [owned by][] an element whose [semantic role][] is one of th
 
 ## Background
 
-Some [required accessibility parent roles][] are only valid if they in turn have an [owner][owns] with a given [semantic role][]. This is denoted by the words "with accessibility parent" in the [aria 1.3][] in the role description. For example, the [role `treeitem`](https://www.w3.org/TR/wai-aria-1.3/#treeitem) has as one of its [required accessibility parent roles][] `group with accessibility parent treeitem`.  This means that an element with a role of `treeitem` may only have as its [owner][] an element with a role of `group` if that group element has as its [owner][owns] an element with a role of `treeitem`.
+Some [required accessibility parent roles][] are only valid if they in turn have an [owner][owns] with a given [semantic role][]. [WAI-ARIA 1.3][aria 1.3] writes this as "with accessibility parent" in the role descriptions of `treeitem`, `menuitem`, `menuitemcheckbox` and `menuitemradio`, and as "with parent" in the role description of `option`. For example, the [role `treeitem`](https://www.w3.org/TR/wai-aria-1.3/#treeitem) has as one of its [required accessibility parent roles][] `group with accessibility parent treeitem`.  This means that an element with a role of `treeitem` may only have as its [owner][owns] an element with a role of `group` if that group element has as its [owner][owns] an element with a role of `treeitem`.
 
 The applicability of this rule is limited to the [WAI-ARIA 1.3][aria 1.3] roles.
 

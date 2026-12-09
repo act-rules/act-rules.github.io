@@ -189,7 +189,7 @@ This element with an [explicit semantic role][] of `listitem` is not [owned by][
 
 #### Failed Example 2
 
-These elements with an [explicit semantic role][] of `listitem` are not [owned by][] an element with their [required accessibility parent role][], but of an element with the `tabpanel` role.
+These elements with an [explicit semantic role][] of `listitem` are not [owned by][] an element with their [required accessibility parent role][], but by an element with the `tabpanel` role.
 
 ```html
 <div role="list">

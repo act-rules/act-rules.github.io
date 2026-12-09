@@ -37,7 +37,7 @@ Each test target only [allows][] elements with a [semantic role][] from its [all
 
 ## Background
 
-Some [allowed accessibility child roles][] are only valid if they themselves [allows][] (or "contain") elements with a given [semantic role][]. This is denoted by the words "with accessibility child" in the role description. For example, the role `menu` has `group with accessibility child menuitemradio` as one of its [allowed accessibility child roles][], meaning that elements with a role of `menu` may only [allows] elements with a role of `group` who themselves only [allows] elements with a role of `menuitemradio`.
+Some [allowed accessibility child roles][] are only valid if they themselves [allow][] (or "contain") elements with a given [semantic role][]. This is denoted by the words "with accessibility child" in the role description. For example, the role `menu` has `group with accessibility child menuitemradio` as one of its [allowed accessibility child roles][], meaning that elements with a role of `menu` only [allow] elements with a role of `group` who themselves only [allow] elements with a role of `menuitemradio`.
 
 The applicability of this rule is limited to [WAI-ARIA 1.3][wai-aria 1.3] roles. The [WAI-ARIA Graphics Module][] and [Digital Publishing WAI-ARIA Module (DPUB ARIA) 1.1 (Editors draft)][dpub 1.1] do not include any [allowed accessibility child roles][].
 
@@ -51,7 +51,7 @@ If the [semantic role][] on the target element is incorrectly used, and any rela
 
 - User agents do not all have the same accessibility tree. Particularly the method of deriving which element owns which other elements varies between browsers. This can lead to different results for this rule, depending on which accessibility tree is used as input.
 - `aria-owns` has limited support in some user agents.
-- Assistive technologies are not consistent in how they handle situations where an element which is supposed to have an [allowed accessibility child role][allowed accessibility child roles] has a missing or incorrect role. This can lead to situations where inaccurate elements behave as expected in one assistive technology, but not in another.
+- Assistive technologies are not consistent in how they handle situations where an element which is supposed to have an [allowed accessibility child roles] that has a missing or incorrect role. This can lead to situations where inaccurate elements behave as expected in one assistive technology, but not in another.
 
 ### Other Resources
 
@@ -321,6 +321,7 @@ This element with the `progressbar` role does not need [allowed accessibility ch
 [owns]: #owned-by
 [owned by]: #owned-by
 [allows]: #allows
+[allow]: #allows
 [semantic role]: #semantic-role
 [included in the accessibility tree]: #included-in-the-accessibility-tree
 [wai-aria 1.3]: https://www.w3.org/TR/wai-aria-1.3/

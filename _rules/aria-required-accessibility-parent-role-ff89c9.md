@@ -33,7 +33,7 @@ This rule applies to any [HTML or SVG element][] that is [included in the access
 
 ## Expectation
 
-Each test target is [owned by][] an element whose [semantic role][] is one of the target element's [required accessibility parent roles][]. If a required accessibility parent role includes a "with accessibility parent" constraint, that parent element in turn is [owned by][] an element with the specified [semantic role][].
+Each test target is [owned by][] an element whose [semantic role][] is one of the target element's [required accessibility parent roles][]. If [WAI-ARIA 1.3][aria 1.3] only allows that role together with a parent of a given role (for example, `group` with accessibility parent `treeitem`), the owning element in turn is [owned by][] an element with that [semantic role][].
 
 ## Background
 

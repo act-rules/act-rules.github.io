@@ -167,7 +167,7 @@ This example also passed in the ARIA 1.2 version of this rule.
 
 #### Passed Example 8
 
-This element with an [explicit semantic role][] of `listitem` is an [owned by][] an element with the role of `list`.  This is the case even though it's not a child in the DOM.  Instead, it's a grandchild.  `list` is one of the [required accessibility parent roles][] of `listitem`.  The definition of [owned by][] allows for an intervening `<div>` element such as this one (with an [implicit semantic role][] of `generic`) to be present without preventing the `listitem` from being owned by the `list`.
+This element with an [explicit semantic role][] of `listitem` is [owned by][] an element with the role of `list`.  This is the case even though it's not a child in the DOM.  Instead, it's a grandchild.  `list` is one of the [required accessibility parent roles][] of `listitem`.  The definition of [owned by][] allows for an intervening `<div>` element such as this one (with an [implicit semantic role][] of `generic`) to be present without preventing the `listitem` from being owned by the `list`.
 
 ```html
 <div role="list">

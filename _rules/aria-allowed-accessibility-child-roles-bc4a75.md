@@ -31,17 +31,17 @@ This rule applies to any [HTML or SVG element][] that is [included in the access
 
 ## Expectation
 
-Each test target only [owns][] elements with a [semantic role][] from its [allowed accessibility child roles][] list.
+Each test target only [allows][] elements with a [semantic role][] from its [allowed accessibility child roles][] list.
 
-**Note:** The definition of [owned by][] used in this rule is different than the definition of ["owned element" in WAI-ARIA](https://www.w3.org/TR/wai-aria-1.2/#dfn-owned-element). See more in the [owned by][] definition.
+**Note:** The definition of [allows][] used in this rule is different than the definition of ["owned element" in WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/#mustContain). See more in the [allows][] definition.
 
 ## Background
 
-Some [allowed accessibility child roles][] are only valid if they themselves [own][owns] (or "contain") elements with a given [semantic role][]. This is denoted by the words "with accessibility child" in the role description. For example, the role `menu` has `group with accessibility child menuitemradio` as one of its [allowed accessibility child roles][], meaning that elements with a role of `menu` may only [own][owns] elements with a role of `group` who themselves only [own][owns] elements with a role of `menuitemradio`.
+Some [allowed accessibility child roles][] are only valid if they themselves [allows][] (or "contain") elements with a given [semantic role][]. This is denoted by the words "with accessibility child" in the role description. For example, the role `menu` has `group with accessibility child menuitemradio` as one of its [allowed accessibility child roles][], meaning that elements with a role of `menu` may only [allows] elements with a role of `group` who themselves only [allows] elements with a role of `menuitemradio`.
 
 The applicability of this rule is limited to the [WAI-ARIA 1.3 Recommendation][wai-aria 1.3] roles. The [WAI-ARIA Graphics Module][] and [Digital Publishing WAI-ARIA Module (DPUB ARIA) 1.1 (Editors draft)][dpub 1.1] do not include any [allowed accessibility child roles][].
 
-**Note:** [Subclass roles](https://www.w3.org/TR/wai-aria-1.2/#subclassroles) of [allowed accessibility child roles][] are not automatically included as possible [allowed accessibility child roles][]. For example, the `treeitem` role is not a [allowed accessibility child roles][] for [`list`](https://www.w3.org/TR/wai-aria-1.2/#list), even though `treeitem` is a [subclass role](https://www.w3.org/TR/wai-aria-1.2/#subclassroles) of `listitem`.
+**Note:** [Subclass roles](https://www.w3.org/TR/wai-aria-1.3/#subclassroles) of [allowed accessibility child roles][] are not automatically included as possible [allowed accessibility child roles][]. For example, the `treeitem` role is not a [allowed accessibility child roles][] for [`list`](https://www.w3.org/TR/wai-aria-1.3/#list), even though `treeitem` is a [subclass role](https://www.w3.org/TR/wai-aria-1.3/#subclassroles) of `listitem`.
 
 ### Assumptions
 
@@ -56,8 +56,8 @@ If the [semantic role][] on the target element is incorrectly used, and any rela
 ### Other Resources
 
 - [Understanding Success Criterion 1.3.1: Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)
-- [Required Owned Element](https://www.w3.org/TR/wai-aria-1.2/#mustContain)
-- [Owned Element](https://www.w3.org/TR/wai-aria-1.2/#dfn-owned-element)
+- [Allowed Accessibility Child Roles](https://www.w3.org/TR/wai-aria-1.3/#mustContain)
+- [Required Accessibility Parent Role](https://www.w3.org/TR/wai-aria-1.3/#scope)
 
 ## Examples
 
@@ -332,6 +332,7 @@ This element with the `progressbar` role does not need [allowed accessibility ch
 [allowed accessibility child roles]: https://www.w3.org/TR/wai-aria-1.3/#mustContain 'Define allowed accessibility child roles'
 [owns]: #owned-by
 [owned by]: #owned-by
+[allows]: #allows
 [semantic role]: #semantic-role
 [included in the accessibility tree]: #included-in-the-accessibility-tree
 [wai-aria 1.3]: https://www.w3.org/TR/wai-aria-1.3/

@@ -188,39 +188,6 @@ The element `table` with an explicit `treegrid` role owns an element `tr` with i
 </table>
 ```
 
-#### Passed Example 11
-
-This `div` element with the implicit `list` role owns only elements with the implicit `generic` role, thus no accessible children.
-
-```html
-<div role="list">
-	<div></div>
-	<div></div>
-</div>
-```
-
-#### Passed Example 12
-
-This element with the `menu` role has no accessibility child. Note because the element also has an `aria-busy` attribute set to `true`, it also passes ARIA 1.2.
-
-```html
-<ul role="menu" aria-busy="true">
-	<li role="none">Loading...</li>
-</ul>
-```
-
-#### Passed Example 13
-
-The both `div` elements with explicit `list` roles have no accessibility children. The `listitem` element is either with `aria-hidden` or has no owned element through `aria-owns` in the first `div` element.
-
-```html
-<div role="tree">
-	<div role="listitem" aria-hidden="true"></div>
-	<div role="listitem" id="reparented">Reparented element</div>
-</div>
-<div role="list" aria-owns="reparented"></div>
-```
-
 ### Failed
 
 #### Failed Example 1

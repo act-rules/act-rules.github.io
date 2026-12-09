@@ -113,7 +113,7 @@ This element with the `tablist` role only owns elements with the `tab` role. The
 
 #### Passed Example 5
 
-This element with the `list` role only owns elements with the `listitem` role through the `aria-owns` attribute. The `listitem` role is one of the [required owned elements][] for `list`.
+This element with the `list` role only owns elements with the `listitem` role through the `aria-owns` attribute. The `listitem` role is one of the [allowed accessibility child roles][] for `list`.
 
 **Note:** This example follows the definition of [owned by][]. If implemented differently, this definition could cause differences in outcome of this example.
 

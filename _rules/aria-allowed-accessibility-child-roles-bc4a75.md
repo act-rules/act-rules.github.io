@@ -39,7 +39,7 @@ Each test target only [allows][] elements with a [semantic role][] from its [all
 
 Some [allowed accessibility child roles][] are only valid if they themselves [allows][] (or "contain") elements with a given [semantic role][]. This is denoted by the words "with accessibility child" in the role description. For example, the role `menu` has `group with accessibility child menuitemradio` as one of its [allowed accessibility child roles][], meaning that elements with a role of `menu` may only [allows] elements with a role of `group` who themselves only [allows] elements with a role of `menuitemradio`.
 
-The applicability of this rule is limited to the [WAI-ARIA 1.3 Recommendation][wai-aria 1.3] roles. The [WAI-ARIA Graphics Module][] and [Digital Publishing WAI-ARIA Module (DPUB ARIA) 1.1 (Editors draft)][dpub 1.1] do not include any [allowed accessibility child roles][].
+The applicability of this rule is limited to [WAI-ARIA 1.3][wai-aria 1.3] roles. The [WAI-ARIA Graphics Module][] and [Digital Publishing WAI-ARIA Module (DPUB ARIA) 1.1 (Editors draft)][dpub 1.1] do not include any [allowed accessibility child roles][].
 
 **Note:** [Subclass roles](https://www.w3.org/TR/wai-aria-1.3/#subclassroles) of [allowed accessibility child roles][] are not automatically included as possible [allowed accessibility child roles][]. For example, the `treeitem` role is not a [allowed accessibility child roles][] for [`list`](https://www.w3.org/TR/wai-aria-1.3/#list), even though `treeitem` is a [subclass role](https://www.w3.org/TR/wai-aria-1.3/#subclassroles) of `listitem`.
 

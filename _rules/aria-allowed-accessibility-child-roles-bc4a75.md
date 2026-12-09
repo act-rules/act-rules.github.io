@@ -223,18 +223,6 @@ This element with the `list` role owns an element with the `listitem` role, and 
 
 #### Failed Example 4
 
-This element with the `grid` role only owns elements with the `row` role, but the element with the `row` role does not own any of its [allowed accessibility child roles][].
-
-```html
-<div role="grid">
-	<div role="row">
-		<span>Item 1</span>
-	</div>
-</div>
-```
-
-#### Failed Example 5
-
 This element with the `list` role owns an element with the `tab` role through the `aria-owns` attribute. The `tab` role is not one of the [allowed accessibility child roles][] for `list`.
 
 **Note:** This example follows the definition of [owned by][]. If implemented differently, this definition could cause differences in outcome of this example.
@@ -244,7 +232,7 @@ This element with the `list` role owns an element with the `tab` role through th
 <div id="id2" role="tab">Tab 1</div>
 ```
 
-#### Failed Example 6
+#### Failed Example 5
 
 This element with the `menu` role only owns an element with a `group` role. The `group` in turn owns an element with the `menuitem` role, and an element with the `group` role, in which each element has the `treeitem` role. ARIA `group` roles are allowed to own other elements with a `group` role, but those nested `group` nodes must still meet the requirements.
 
@@ -260,7 +248,7 @@ This element with the `menu` role only owns an element with a `group` role. The 
 </div>
 ```
 
-#### Failed Example 7
+#### Failed Example 6
 
 This element with the `list` role owns an element with the `listitem` role and an element with the `group` role, in which each element has the `listitem` role. The `group` role is no longer a [allowed accessibility child roles][] for the `list` role.
 
@@ -274,7 +262,7 @@ This element with the `list` role owns an element with the `listitem` role and a
 </div>
 ```
 
-#### Failed Example 8
+#### Failed Example 7
 
 This element with the `menu` role owns `option` elements with implicit `option` role. The `option` role is not one of the [allowed accessibility child roles][] for `menu`.
 
@@ -286,7 +274,7 @@ This element with the `menu` role owns `option` elements with implicit `option` 
 </select>
 ```
 
-#### Failed Example 9
+#### Failed Example 8
 
 This element with the `menu` role owns `tr` elements with an explicit `list` role. The `list` role is not one of the [allowed accessibility child roles][] for `menu`. In addition, the `tr` element with the explicit `list` role owns `td` elements with explicit `menuitem` roles. The `menuitem` role is not one of the [allowed accessibility child roles][] for `list`.
 

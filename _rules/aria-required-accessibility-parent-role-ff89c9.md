@@ -47,7 +47,7 @@ The [Digital Publishing WAI-ARIA Module (DPUB ARIA) 1.1][dpub 1.1] has no roles 
 
 An example of an element that has an [implicit semantic role][] that is identical to its [explicit semantic role][] is a `<li role="listitem">` element. These elements are not applicable because they have extra requirements and should thus be checked separately.
 
-The [owns / owned by][owns] relationship is different from the DOM tree child/parent relationship.  Some DOM nodes have no corresponding node in the [accessibility tree][] (for example, because they are marked with `role="presentation"`). So an [owned][] element can correspond to a grandchild in the DOM tree. Also, the `aria-owns` attribute can change the accessibility tree structure to something that is not a subtree of the DOM tree.
+The [owns / owned by][owns] relationship is different from the DOM tree child/parent relationship.  Some DOM nodes have no corresponding node in the [accessibility tree][] (for example, because they are marked with `role="presentation"`). So an [owned][owns] element can correspond to a grandchild in the DOM tree. Also, the `aria-owns` attribute can change the accessibility tree structure to something that is not a subtree of the DOM tree.
 
 This rule is restricted to the [owned by][] element, which means the _direct_ parent, not the grandparent or beyond.
 

@@ -202,7 +202,7 @@ These elements with an [explicit semantic role][] of `listitem` are not [owned b
 
 #### Failed Example 3
 
-This element with an `role="listitem"` is not [owned by][] the element with `role="list"`.  Instead, it is [owned by][] the element with `aria-live="polite"`.  The `aria-live` attribute prevents the element that it's on from being considered a "transparent element".  So the element with `aria-live` - rather than the element with `role="list"` - is the [owner][] of the element with `role="listitem"`.  The element with `aria-live` has an implicit role of `generic`.  `generic` is not the [required accessibility parent role][] of `listitem`, so the element with `role="listitem"` fails the rule.
+This element with `role="listitem"` is not [owned by][] the element with `role="list"`. Instead, it is [owned by][] the element with `aria-live="polite"`. `aria-live` is a global WAI-ARIA attribute, so [WAI-ARIA 1.3 requires](https://www.w3.org/TR/wai-aria-1.3/#tree_inclusion) the element that it's on to be [included in the accessibility tree][]. That element has an [implicit semantic role][] of `generic`. `generic` is not a [required accessibility parent role][] of `listitem`, so the element with `role="listitem"` fails the rule.
 
 ```html
 <div role="list">

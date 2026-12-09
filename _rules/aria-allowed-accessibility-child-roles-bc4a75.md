@@ -250,7 +250,7 @@ This element with the `menu` role only owns an element with a `group` role. The 
 
 #### Failed Example 6
 
-This element with the `list` role owns an element with the `listitem` role and an element with the `group` role, in which each element has the `listitem` role. The `group` role is no longer a [allowed accessibility child roles][] for the `list` role.
+This element with the `list` role owns an element with the `listitem` role and an element with the `group` role, in which each element has the `listitem` role. The `group` role is no longer an [allowed accessibility child roles][] for the `list` role.
 
 ```html
 <div role="list">

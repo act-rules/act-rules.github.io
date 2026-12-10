@@ -29,7 +29,7 @@ This rule applies to any [text node][] that is [visible][] in a [viewport][] of 
 
 ## Expectation
 
-For each test target, an [instrument][] is available in a [viewport][] of 320 by 256 [CSS pixels][] that makes it [visible][].
+For each test target, an [instrument][] is available in a [viewport][] of 320 by 256 [CSS pixels][] that makes the test target or a corresponding [text node][] [visible][].
 
 ## Background
 

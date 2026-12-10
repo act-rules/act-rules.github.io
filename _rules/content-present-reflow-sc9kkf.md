@@ -49,65 +49,25 @@ There are no accessibility support issues known.
 
 #### Passed Example 1
 
-Navigation collapses into a menu but remains accessible. The [content][] is not removed, only not immeditately visible behind an accessible control.
+The navigation items are [visible][] in a [viewport][] of 1280 by 1024 [CSS pixels][]. In a [viewport][] of 320 by 256 [CSS pixels][], a media query hides them behind a "Menu" button. This button is an [instrument][] that makes them [visible][] again.
 
 ```html
+<script src="/test-assets/content-present-reflow-sc9kkf/disclosure.js" defer></script>
 <style>
-	/* Mobile-first styles (applies at 320px and up) */
-	.menu-toggle {
-		display: inline-block;
-	}
-
-	/* Ensures the hidden attribute works when toggled */
-	.main-nav[hidden] {
-		display: none;
-	}
-
-	.main-nav ul {
-		list-style: none;
-		padding: 0;
-		margin: 1rem 0 0 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-	}
-
-	/* Desktop styles (1280 CSS pixels and up) */
 	@media (min-width: 1280px) {
-		.menu-toggle {
-			display: none;
-		}
-
-		/* Overrides the HTML 'hidden' attribute so the nav is always visible */
-		.main-nav[hidden],
-		.main-nav {
-			display: block;
-		}
-
-		.main-nav ul {
-			flex-direction: row;
-			gap: 1.5rem;
-			margin: 0;
-		}
+		button { display: none; }
+		nav[hidden] { display: block; }
 	}
 </style>
 
-<button class="menu-toggle" aria-expanded="false">Menu</button>
-<nav class="main-nav" hidden>
+<button aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" hidden>
 	<ul>
 		<li>Home</li>
 		<li>About</li>
 		<li>Contact</li>
 	</ul>
 </nav>
-<script>
-	const button = document.querySelector('.menu-toggle');
-	const nav = document.querySelector('.main-nav');
-	button.addEventListener('click', () => {
-		nav.hidden = !nav.hidden;
-		button.setAttribute('aria-expanded', String(!nav.hidden));
-	});
-</script>
 ```
 
 #### Passed Example 2

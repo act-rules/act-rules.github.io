@@ -17,8 +17,6 @@ input_aspects:
 acknowledgments:
   authors:
     - Helen Burge
-  previous_authors:
-    -
 ---
 
 ## Applicability
@@ -276,7 +274,6 @@ body {
 </main>
 
 </body>
-</html>
 ```
 
 #### Failed Example 4
@@ -322,8 +319,8 @@ The [content][] remains fully available after reflow.
 </div>
 ```
 
-[instrument]: #instrument 'Definition of instrument'
-[decorative]: https://www.w3.org/TR/WCAG22/#dfn-pure-decoration 'WCAG definition of Pure Decoration'
+[instrument]: #instrument-to-achieve-an-objective 'Definition of instrument to achieve an objective'
+[text node]: https://dom.spec.whatwg.org/#text 'Specification of Text Node'
 [content]: https://www.w3.org/TR/WCAG22/#dfn-content 'WCAG definition of Content (Web content)'
 [visible]: #visible 'Definition of visible'
 [viewport]: https://www.w3.org/TR/WCAG22/#dfn-viewport 'WCAG definition of Viewport'

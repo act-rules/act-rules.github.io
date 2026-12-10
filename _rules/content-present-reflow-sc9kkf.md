@@ -82,163 +82,25 @@ The [content][] is visually hidden on the first view but remains available progr
 
 #### Passed Example 3
 
-Form fields collapse in an accordian but remain accessible when expanded.
+The form fields are [visible][] in a [viewport][] of 1280 by 1024 [CSS pixels][]. In a [viewport][] of 320 by 256 [CSS pixels][], a media query hides them behind a "Shipping address" button. This button is an [instrument][] that makes them [visible][] again.
 
 ```html
+<script src="/test-assets/content-present-reflow-sc9kkf/disclosure.js" defer></script>
 <style>
-body {
-  font-family: system-ui, -apple-system, sans-serif;
-  margin: 2rem auto;
-  max-width: 800px;
-  padding: 0 1rem;
-  line-height: 1.5;
-}
-
-.form-section {
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 1rem;
-}
-
-/* Desktop view (e.g. 1280px): Heading looks like standard text, fields always visible */
-.accordion-header {
-  margin: 0 0 1rem 0;
-  font-size: 1.25rem;
-}
-
-.accordion-trigger {
-  all: unset;
-  font-weight: 700;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.accordion-icon {
-  display: none;
-}
-
-.field-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 1rem;
-}
-
-label {
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-input {
-  padding: 0.5rem;
-  font-size: 1rem;
-  border: 1px solid #94a3b8;
-  border-radius: 4px;
-}
-
-/* Mobile view (e.g. 320px): Interactive accordion behavior */
-@media (max-width: 600px) {
-  .accordion-header {
-	margin-bottom: 0;
-  }
-
-  .accordion-trigger {
-	cursor: pointer;
-	padding: 0.25rem 0;
-  }
-
-  .accordion-trigger:focus-visible {
-	outline: 2px solid #2563eb;
-	outline-offset: 2px;
-  }
-
-  .accordion-icon {
-	display: inline-block;
-	transition: transform 0.2s ease;
-  }
-
-  .accordion-trigger[aria-expanded="true"] .accordion-icon {
-	transform: rotate(180deg);
-  }
-
-  .accordion-panel[hidden] {
-	display: none;
-  }
-
-  .accordion-panel {
-	margin-top: 1rem;
-  }
-}
+	@media (min-width: 1280px) {
+		button { display: none; }
+		fieldset[hidden] { display: block; }
+	}
 </style>
-<body>
 
 <form>
-<div class="form-section">
-  <h2 class="accordion-header">
-	<button 
-	  type="button" 
-	  class="accordion-trigger" 
-	  id="shipping-trigger"
-	  aria-expanded="true" 
-	  aria-controls="shipping-panel"
-	>
-	  <span>Shipping Address</span>
-	  <span class="accordion-icon" aria-hidden="true">▼</span>
-	</button>
-  </h2>
-
-  <div 
-	id="shipping-panel" 
-	class="accordion-panel" 
-	role="region" 
-	aria-labelledby="shipping-trigger"
-  >
-	<div class="field-group">
-	  <label for="street-address">Street Address</label>
-	  <input type="text" id="street-address" name="street" />
-	</div>
-
-	<div class="field-group">
-	  <label for="postal-code">Postal Code</label>
-	  <input type="text" id="postal-code" name="postalCode" />
-	</div>
-  </div>
-</div>
+	<button type="button" aria-expanded="false" aria-controls="shipping">Shipping address</button>
+	<fieldset id="shipping" hidden>
+		<legend>Shipping address</legend>
+		<label>Street <input name="street" /></label>
+		<label>Postal code <input name="postal-code" /></label>
+	</fieldset>
 </form>
-
-<script>
-const trigger = document.getElementById('shipping-trigger');
-const panel = document.getElementById('shipping-panel');
-const mobileQuery = window.matchMedia('(max-width: 600px)');
-
-function syncViewportState(e) {
-  if (e.matches) {
-	// At 320px (mobile): enable button and collapse by default
-	trigger.disabled = false;
-	trigger.setAttribute('aria-expanded', 'false');
-	panel.hidden = true;
-  } else {
-	// At 1280px (desktop): disable button interaction and force panel open
-	trigger.disabled = true;
-	trigger.setAttribute('aria-expanded', 'true');
-	panel.hidden = false;
-  }
-}
-
-trigger.addEventListener('click', () => {
-  if (trigger.disabled) return;
-  const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-  trigger.setAttribute('aria-expanded', String(!isExpanded));
-  panel.hidden = isExpanded;
-});
-
-// Run on initial load and whenever viewport crosses the 600px breakpoint
-syncViewportState(mobileQuery);
-mobileQuery.addEventListener('change', syncViewportState);
- </script>
-</body>
 ```
 
 #### Passed Example 4

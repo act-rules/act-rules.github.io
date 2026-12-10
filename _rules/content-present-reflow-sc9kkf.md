@@ -238,41 +238,40 @@ The [content][] is moved off-screen and not reachable when it should be visible.
 
 ```html
 <style>
-body {
-  font-family: system-ui, -apple-system, sans-serif;
-  margin: 2rem auto;
-  max-width: 800px;
-  padding: 0 1rem;
-  line-height: 1.5;
-}
+	body {
+		font-family:
+			system-ui,
+			-apple-system,
+			sans-serif;
+		margin: 2rem auto;
+		max-width: 800px;
+		padding: 0 1rem;
+		line-height: 1.5;
+	}
 
-.promo-banner {
-  padding: 1rem;
-  background-color: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  margin-top: 1rem;
-}
+	.promo-banner {
+		padding: 1rem;
+		background-color: #f1f5f9;
+		border: 1px solid #cbd5e1;
+		border-radius: 6px;
+		margin-top: 1rem;
+	}
 
-/* At narrow viewports (e.g., 320px), content is pushed off-screen without any control to bring it back */
-@media (max-width: 600px) {
-  .promo-banner {
-	position: absolute;
-	left: -9999px;
-  }
-}
+	/* At narrow viewports (e.g., 320px), content is pushed off-screen without any control to bring it back */
+	@media (max-width: 600px) {
+		.promo-banner {
+			position: absolute;
+			left: -9999px;
+		}
+	}
 </style>
 <body>
+	<main>
+		<h1>Account Overview</h1>
+		<p>Your standard account details appear below.</p>
 
-<main>
-<h1>Account Overview</h1>
-<p>Your standard account details appear below.</p>
-
-<div class="promo-banner">
-  Important notice: Direct debit updates must be submitted by Friday.
-</div>
-</main>
-
+		<div class="promo-banner">Important notice: Direct debit updates must be submitted by Friday.</div>
+	</main>
 </body>
 ```
 

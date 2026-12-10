@@ -23,9 +23,7 @@ acknowledgments:
 
 ## Applicability
 
-This rule applies to any [text node][] that is [visible][] in a [viewport][] of 1280 by 1024 [CSS pixels][], if no corresponding [text node][] is [visible][] in a [viewport][] of 320 by 256 [CSS pixels][]. 
-
-**corresponding**: Two [text nodes][text node] correspond if they have the same text content, and their ancestors have the same node names and [semantic roles][].
+This rule applies to any [content][] that is [visible][] in a [viewport][] of 1280 by 1024 [CSS pixels][].
 
 ## Expectation
 

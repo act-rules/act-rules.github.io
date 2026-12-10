@@ -101,8 +101,8 @@ The form fields are [visible][] in a [viewport][] of 1280 by 1024 [CSS pixels][]
 	<button type="button" aria-expanded="false" aria-controls="shipping">Shipping address</button>
 	<fieldset id="shipping" hidden>
 		<legend>Shipping address</legend>
-		<label>Street <input name="street" /></label>
-		<label>Postal code <input name="postal-code" /></label>
+		<label>Street <input name="street"/></label>
+		<label>Postal code <input name="postal-code"/></label>
 	</fieldset>
 </form>
 ```
@@ -114,10 +114,7 @@ The [content][] is requiring two-dimensional layout (covered under reflow except
 ```html
 <style>
 	body {
-		font-family:
-			system-ui,
-			-apple-system,
-			sans-serif;
+		font-family: system-ui, -apple-system, sans-serif;
 		margin: 2rem auto;
 		max-width: 1000px;
 		padding: 0 1rem;
@@ -239,10 +236,7 @@ The [content][] is moved off-screen and not reachable when it should be visible.
 ```html
 <style>
 	body {
-		font-family:
-			system-ui,
-			-apple-system,
-			sans-serif;
+		font-family: system-ui, -apple-system, sans-serif;
 		margin: 2rem auto;
 		max-width: 800px;
 		padding: 0 1rem;

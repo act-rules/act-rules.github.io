@@ -93,9 +93,7 @@ This `a` element with an [implicit role][] of `link` is allowed the `aria-label`
 This `div` element is allowed the `aria-braillelabel` property because its [explicit role][] of `heading` does not prohibit this.
 
 ```html
-<div role="heading" aria-braillelabel="I like bananas">
-	I ❤️ Bananas
-</div>
+<div role="heading" aria-braillelabel="I like bananas">I ❤️ Bananas</div>
 ```
 
 ### Failed
@@ -110,7 +108,7 @@ The `aria-label` property is [prohibited][] for an element with a `generic` role
 
 #### Failed Example 2
 
-The `aria-label` property is [prohibited][] for an element with an explicit ARIA role of `tooltip`.  
+The `aria-label` property is [prohibited][] for an element with an explicit ARIA role of `tooltip`.
 
 **Note**: this was allowed in ARIA 1.2, then became prohibited in ARIA 1.3.
 

@@ -4,7 +4,7 @@ name: Text is not cutoff at 320 CSS pixels
 rules_format: 1.1
 rule_type: atomic
 description: |
-  This rule checks content does not require a scroll in the orientation of the text when the viewport is set to 320 CSS pixels.
+  This rule checks text is not cut off when the viewport changes to 320 CSS pixels in the orientation of the text.
 accessibility_requirements:
   wcag21:1.4.10: # Reflow (AA)
     forConformance: true

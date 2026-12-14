@@ -40,7 +40,7 @@ Rules, definitions and examples written with AI need human verification, just li
 
 - In the pull request, say which parts were written with AI.
 - Check every example yourself: that it passes, fails or is inapplicable as stated. Running examples with a script is fine, as long as you look at every result.
-- Check accessibility support with assistive technologies, manually or with automated tests. If you didn't, say so in the pull request.
+- Check accessibility support with assistive technologies, manually or with automated tests. In the pull request, list which examples you checked this way. If you didn't check any, say so.
 - The usual [review process](../design/process/) and [Definition of "Done"](../design/definition-of-done) apply.
 
 ## If a contribution doesn't follow this policy

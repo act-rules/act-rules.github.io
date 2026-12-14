@@ -217,7 +217,7 @@ For substantial changes, implementors may request that a publication be skipped 
 
 ## Working Group Approval
 
-Rules published on the WAI website start as proposed rules. They become approved rules once the W3C Working Group responsible for the rule's accessibility requirements has reviewed them:
+Rules  are first published on the WAI website as "proposed". They are approved by the W3C Working Group responsible for the rule's accessibility requirements accessibility requirements.
 
 - The Accessibility Guidelines Working Group (AGWG) for rules that map to WCAG.
 - The Accessible Rich Internet Applications (ARIA) Working Group for rules that map to WAI-ARIA.
@@ -226,9 +226,9 @@ A rule that maps to requirements of both groups goes to both. The ACT Rules Comm
 
 ### Enters this stage when:
 
-- A rule is published as a proposed rule on the WAI website, and
-- the rule has at least one complete implementation, and
-- the rule has no open issues labelled `Blocker`.
+- A rule is published as a proposed rule on the WAI website.
+- The rule has at least one complete implementation.
+- The rule has no open issues labelled `Blocker`.
 
 The [ACT board](https://github.com/act-rules/act-board) shows which rules meet these conditions, as "Proposed, reviewable" or "Approved, unpublished changes".
 
@@ -253,7 +253,7 @@ Working Group participants review the pull request of the rule. Feedback counts 
 
 ### Fails this stage when:
 
-- A Working Group participant requests changes or leaves a 👎 reaction on the pull request description. Only that rule is held back; the rest of the batch continues. The blocker becomes an issue labelled `Blocker` in [act-rules/act-rules.github.io][], and once it is resolved the rule can go into a later round.
+- A Working Group participant requests changes or leaves a thumbs down (👎) reaction on the pull request description. Only that rule is held back; the rest of the batch continues. The blocker becomes an issue labelled `Blocker` in [act-rules/act-rules.github.io][], and once it is resolved the rule can go into a later round.
 
 ## Rejected
 

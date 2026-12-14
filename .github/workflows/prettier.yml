@@ -64,7 +64,7 @@ jobs:
           echo "Prettier found formatting changes, but auto-commit is skipped for forks. Run prettier locally or allow edits from maintainers." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit and push changes
-        if: steps.run_prettier.outputs.prettier_changes == 'true'
+        if: steps.run_prettier.outputs.prettier_changes == 'true' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git config --global user.name "github-actions[bot]"

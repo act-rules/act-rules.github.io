@@ -217,7 +217,7 @@ For substantial changes, implementors may request that a publication be skipped 
 
 ## Working Group Approval
 
-Rules  are first published on the WAI website as "proposed". They are approved by the W3C Working Group responsible for the rule's accessibility requirements accessibility requirements.
+Rules are first published on the WAI website as "proposed". They are approved by the W3C Working Group responsible for the rule's accessibility requirements.
 
 - The Accessibility Guidelines Working Group (AGWG) for rules that map to WCAG.
 - The Accessible Rich Internet Applications (ARIA) Working Group for rules that map to WAI-ARIA.
@@ -244,7 +244,7 @@ Rules go to the Working Groups in batches, every other week:
 
 Working Group participants review the pull request of the rule. Feedback counts as one of two kinds:
 
-- **Blocker**: a "Request changes" review on the pull request, or a 👎 reaction on the pull request description. The rule is not published as an approved rule until this is resolved. Use this for problems such as an incorrect accessibility requirements mapping, or examples with the wrong outcome.
+- **Blocker**: a "Request changes" review on the pull request, or a thumbs down (👎) reaction on the pull request description. The rule is not published as an approved rule until this is resolved. Use this for problems such as an incorrect accessibility requirements mapping, or examples with the wrong outcome.
 - **Suggestion**: any other feedback, such as comments or "Comment" reviews. Suggestions are moved to issues in [act-rules/act-rules.github.io][] for future work. They do not hold back publication.
 
 ### Passes this stage when:

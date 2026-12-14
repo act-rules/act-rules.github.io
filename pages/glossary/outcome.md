@@ -5,7 +5,7 @@ unambiguous: true
 objective: true
 ---
 
-A conclusion that comes from evaluating an ACT Rule on a [test subject][] or one of its constituent test target. An outcome can be one of the five following types:
+A conclusion that comes from evaluating an ACT Rule on a [test subject][] or one of its constituent test targets. An outcome can be one of the five following types:
 
 - **Inapplicable:** No part of the test subject matches the applicability
 - **Passed:** A [test target][] meets all expectations

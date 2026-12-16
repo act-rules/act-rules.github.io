@@ -213,7 +213,7 @@ The `aria-relevant` [attribute value][] has the two tokens `text` and `always`. 
 
 #### Inapplicable Example 1
 
-Element does not have any ARIA states or properties
+Element does not have any ARIA states or properties.
 
 ```html
 <div>Some Content</div>
@@ -221,7 +221,7 @@ Element does not have any ARIA states or properties
 
 #### Inapplicable Example 2
 
-Element has ARIA role, but no ARIA states or properties
+Element has ARIA role, but no ARIA states or properties.
 
 ```html
 <div role="button">Some Content</div>

@@ -94,7 +94,7 @@ The `aria-expanded` [attribute value][] of `undefined` is allowed for the [true/
 
 #### Passed Example 4
 
-The `aria-pressed` [attribute value][] of `mixed` is allowed for the `tristate` [value type][].
+The `aria-pressed` [attribute value][] of `mixed` is allowed for the [tristate value type][].
 
 ```html
 <div role="button" aria-pressed="mixed">Partially pressed button</div>
@@ -171,7 +171,7 @@ The `aria-expanded` [attribute value][] of `collapsed` is not valid for a [true/
 
 #### Failed Example 3
 
-The `aria-pressed` [attribute value][] of `horizontal` is not valid for a `tristate` [value type][].
+The `aria-pressed` [attribute value][] of `horizontal` is not valid for a [tristate value type][].
 
 ```html
 <div role="button" aria-pressed="horizontal">An other button</div>
@@ -248,3 +248,4 @@ The `aria-hidden` attribute is not on an [HTML or SVG element][].
 [wai-aria state or property]: https://www.w3.org/TR/wai-aria-1.3/#state_prop_def
 [attribute value]: #attribute-value
 [true/false/undefined value type]: https://www.w3.org/TR/wai-aria-1.3/#valuetype_true-false-undefined
+[tristate value type]: https://www.w3.org/TR/wai-aria-1.3/#valuetype_tristate

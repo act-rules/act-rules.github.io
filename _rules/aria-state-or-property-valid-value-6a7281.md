@@ -7,7 +7,7 @@ description: |
   This rule checks that each ARIA state or property has a valid value type.
 accessibility_requirements:
   aria12:propcharacteristic_value:
-    title: ARIA 1.2, 6.2.4 Value (Characteristics of States and Properties)
+    title: ARIA 1.3, 6.2.4 Value (Characteristics of States and Properties)
     forConformance: true
     failed: not satisfied
     passed: satisfied
@@ -60,8 +60,8 @@ Some user agents treat the value of `aria-*` attribute as case-sensitive (even w
 
 - [Understanding Success Criterion 4.1.2: Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html)
 - [ARIA5: Using WAI-ARIA state and property attributes to expose the state of a user interface component](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA5)
-- [WAI-ARIA 1.2, Definitions of States and Properties](https://www.w3.org/TR/wai-aria-1.2/#state_prop_def)
-- [WAI-ARIA 1.2, Characteristics of States and Properties, Value](https://www.w3.org/TR/wai-aria-1.2/#propcharacteristic_value)
+- [WAI-ARIA 1.3, Definitions of States and Properties](https://www.w3.org/TR/wai-aria-1.3/#state_prop_def)
+- [WAI-ARIA 1.3, Characteristics of States and Properties, Value](https://www.w3.org/TR/wai-aria-1.3/#propcharacteristic_value)
 - [Uniform Resource Identifier (URI): Generic Syntax (RFC 3986)](https://www.ietf.org/rfc/rfc3986.txt)
 
 ## Examples
@@ -244,6 +244,6 @@ The `aria-hidden` attribute is not on an [HTML or SVG element][].
 ```
 
 [html or svg element]: #namespaced-element
-[value type]: https://www.w3.org/TR/wai-aria-1.2/#propcharacteristic_value
-[wai-aria state or property]: https://www.w3.org/TR/wai-aria-1.2/#state_prop_def
+[value type]: https://www.w3.org/TR/wai-aria-1.3/#propcharacteristic_value
+[wai-aria state or property]: https://www.w3.org/TR/wai-aria-1.3/#state_prop_def
 [attribute value]: #attribute-value

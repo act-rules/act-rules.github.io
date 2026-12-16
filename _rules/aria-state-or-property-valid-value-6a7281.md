@@ -121,7 +121,7 @@ The `aria-owns` [attribute value][] is a valid `ID Reference List` [value type][
 
 #### Passed Example 7
 
-The `aria-rowindex` [attribute value][] of 2 is a valid `integer` [value type][].
+The `aria-rowindex` [attribute value][] of 2 is a valid [integer value type][].
 
 ```html
 <div role="gridcell" aria-rowindex="2">Fred</div>
@@ -129,7 +129,7 @@ The `aria-rowindex` [attribute value][] of 2 is a valid `integer` [value type][]
 
 #### Passed Example 8
 
-The `aria-valuemin`, `aria-valuemax` and `aria-valuenow` [attribute values][attribute value] are valid for a `number` [value type][].
+The `aria-valuemin`, `aria-valuemax` and `aria-valuenow` [attribute values][attribute value] are valid for a [number value type][].
 
 ```html
 <div role="spinbutton" aria-valuemin="1.0" aria-valuemax="2.0" aria-valuenow="1.5" aria-label="Select a value"></div>
@@ -179,7 +179,7 @@ The `aria-pressed` [attribute value][] of `horizontal` is not valid for a [trist
 
 #### Failed Example 4
 
-The `aria-rowindex` [attribute value][] of `2.5` is not valid for an `integer` [value type][] because it is a decimal number.
+The `aria-rowindex` [attribute value][] of `2.5` is not valid for an [integer value type][] because it is a decimal number.
 
 ```html
 <div role="gridcell" aria-rowindex="2.5">Fred</div>
@@ -187,7 +187,7 @@ The `aria-rowindex` [attribute value][] of `2.5` is not valid for an `integer` [
 
 #### Failed Example 5
 
-The `aria-valuemin`, `aria-valuemax` and `aria-valuenow` [attribute values][attribute value] are `strings`. These should all be of the `number` [value type][] instead.
+The `aria-valuemin`, `aria-valuemax` and `aria-valuenow` [attribute values][attribute value] are `strings`. These should all be of the [number value type][] instead.
 
 ```html
 <div role="spinbutton" aria-valuemin="one" aria-valuemax="three" aria-valuenow="two" aria-label="Choose a value"></div>
@@ -249,3 +249,5 @@ The `aria-hidden` attribute is not on an [HTML or SVG element][].
 [attribute value]: #attribute-value
 [true/false/undefined value type]: https://www.w3.org/TR/wai-aria-1.3/#valuetype_true-false-undefined
 [tristate value type]: https://www.w3.org/TR/wai-aria-1.3/#valuetype_tristate
+[integer value type]: https://www.w3.org/TR/wai-aria-1.3/#valuetype_integer
+[number value type]: https://www.w3.org/TR/wai-aria-1.3/#valuetype_number

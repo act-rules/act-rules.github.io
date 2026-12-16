@@ -49,7 +49,7 @@ There are no assumptions.
 
 ### Accessibility Support
 
-Some user agents treat the value of `aria-*` attribute as case-sensitive (even when these are not ID) while some treat them as case-insensitive.
+Some user agents treat the value of an `aria-*` attribute as case-sensitive (even when it's not an ID) while some treat it as case-insensitive.
 
 ### Related rules
 

@@ -49,7 +49,7 @@ An example of an element that has an [implicit semantic role][] that is identica
 
 The [owns / owned by][owns] relationship is different from the DOM tree child/parent relationship.  Some DOM nodes have no corresponding node in the [accessibility tree][] (for example, because they are marked with `role="presentation"`). So an [owned][owns] element can correspond to a grandchild in the DOM tree. Also, the `aria-owns` attribute can change the accessibility tree structure to something that is not a subtree of the DOM tree.
 
-This rule is restricted to the [owned by][] element, which means the _direct_ parent, not the grandparent or beyond.
+This rule is restricted to the [owned by][] element, which means the _direct_ parent, not the grandparent or beyond. The only exception is a `group` that [WAI-ARIA 1.3][aria 1.3] only allows with a given parent, as described above. In that case the [owner][owns] of the `group` is checked too.
 
 [Subclass roles][subclass role] of [required accessibility parent roles][] are not automatically included as possible [required accessibility parent roles][]. For example, the [`feed`](https://www.w3.org/TR/wai-aria-1.3/#feed) role is not a possible [required accessibility parent role][] for [`listitem`](https://www.w3.org/TR/wai-aria-1.3/#listitem), even though [`feed`](https://www.w3.org/TR/wai-aria-1.3/#feed) is a [subclass role][] of the [`list`](https://www.w3.org/TR/wai-aria-1.3/#list) role.
 

@@ -102,7 +102,7 @@ The `aria-pressed` [attribute value][] of `mixed` is allowed for the [tristate v
 
 #### Passed Example 5
 
-The `aria-errormessage` [attribute value][] is an `ID Reference` [value type][]. The presence of an element with a matching ID is not required by this rule.
+The `aria-errormessage` [attribute value][] is an `ID Reference List` [value type][]. This one contains one ID, which does not exist.  The presence of an element with a matching ID is not required by this rule.
 
 ```html
 <div role="textbox" aria-errormessage="my-error" aria-label="A textbox"></div>
@@ -110,24 +110,13 @@ The `aria-errormessage` [attribute value][] is an `ID Reference` [value type][].
 
 #### Passed Example 6
 
-The `aria-owns` [attribute value][] is a valid `ID Reference List` [value type][]. Both tokens reference elements that exist in the same [DOM tree][], but this is not required to pass this rule.
-
-```html
-<h1>Shopping list</h1>
-<div role="list" aria-owns="item1 item2"></div>
-<div id="item1">Apples</div>
-<div id="item2">Bananas</div>
-```
-
-#### Passed Example 7
-
 The `aria-rowindex` [attribute value][] of 2 is a valid [integer value type][].
 
 ```html
 <div role="gridcell" aria-rowindex="2">Fred</div>
 ```
 
-#### Passed Example 8
+#### Passed Example 7
 
 The `aria-valuemin`, `aria-valuemax` and `aria-valuenow` [attribute values][attribute value] are valid for a [number value type][].
 
@@ -135,7 +124,7 @@ The `aria-valuemin`, `aria-valuemax` and `aria-valuenow` [attribute values][attr
 <div role="spinbutton" aria-valuemin="1.0" aria-valuemax="2.0" aria-valuenow="1.5" aria-label="Select a value"></div>
 ```
 
-#### Passed Example 9
+#### Passed Example 8
 
 The `aria-current` [attribute value][] of `page` is a valid `token` [value type][].
 
@@ -143,7 +132,7 @@ The `aria-current` [attribute value][] of `page` is a valid `token` [value type]
 <a href="/" aria-current="page">Home</a>
 ```
 
-#### Passed Example 10
+#### Passed Example 9
 
 The `aria-relevant` [attribute value][] has a `text` and `removals` tokens. Both are valid tokens for a `aria-relevant` `token list` [value type][].
 

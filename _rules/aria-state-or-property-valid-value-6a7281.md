@@ -35,13 +35,13 @@ This rule applies to any [WAI-ARIA state or property][] that has a non-empty (""
 
 Each test target has an [attribute value][] that is valid according to its [WAI-ARIA value type][value type].
 
-**Exception**: For value types `ID Reference` and `ID Reference List` no ID referenced elements are required.
+**Exception**: For the value types `ID Reference` and `ID Reference List`, for each target ID in the [attribute value][], it is not required that an element with that target ID exists.
 
 ## Background
 
 Using invalid ARIA attribute values is often the result of a typo or other developer error. These attributes are then either ignored, or a default value is assumed by browsers and assistive technologies. This often means that a state or property which should exist is missing or has an unexpected value. If the default value for invalid attribute values happens to match the author's intention for the value, there will not be an accessibility issue.
 
-This rule does not require the target of an `ID Reference` to exist. This is because referencing an element that does not exist, and not having the reference at all has the same end result. A common use case for using `ID Reference` for a non-existing ID is to use a static `aria-errormessage` on an `input` element, and to only insert the element with the error message if there is an actual error. There are some cases in which ID references are required. These are tested in a separate rule.
+This rule does not require the target of an `ID Reference` or `ID Reference List` to exist. This is because referencing an element that does not exist, and not having the reference at all, have the same end result. A common use case for using an `ID Reference` to a non-existing ID is to use a static `aria-errormessage` on an `input` element, and to only insert the element with the error message (and the ID in question) later, when there is an actual error. There may be cases in which [WAI-ARIA][] requires an element with the target ID to exist.  Those cases are out of scope for this rule.
 
 ### Assumptions
 
@@ -251,3 +251,4 @@ The `aria-hidden` attribute is not on an [HTML or SVG element][].
 [tristate value type]: https://www.w3.org/TR/wai-aria-1.3/#valuetype_tristate
 [integer value type]: https://www.w3.org/TR/wai-aria-1.3/#valuetype_integer
 [number value type]: https://www.w3.org/TR/wai-aria-1.3/#valuetype_number
+[WAI-ARIA]: https://www.w3.org/TR/wai-aria-1.3/

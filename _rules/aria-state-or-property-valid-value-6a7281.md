@@ -110,7 +110,7 @@ The `aria-errormessage` [attribute value][] is an `ID Reference` [value type][].
 
 #### Passed Example 6
 
-The `aria-owns` [attribute value][] is a valid `ID Reference List` [value type][]. Both tokens reference elements that exist in the same [DOM tree][].
+The `aria-owns` [attribute value][] is a valid `ID Reference List` [value type][]. Both tokens reference elements that exist in the same [DOM tree][], but this is not required to pass this rule.
 
 ```html
 <h1>Shopping list</h1>
